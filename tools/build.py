@@ -1,7 +1,8 @@
 """ドライブの「制作物アーカイブ一覧」から取った値（sheet_raw.json）で index.html を作る。
 
 使い方: python3 build.py sheet_raw.json
-公開列が「公開」の行だけを載せる。要確認メモと情報源の列はサイトに出さない。
+公開列が「公開」の行だけを載せる。おきにいりの説明はO列「おきにいり説明」から読む。
+シートは A〜O 列（A2から）を取ること。要確認メモと情報源の列はサイトに出さない。
 """
 import json
 import re
@@ -13,20 +14,6 @@ if isinstance(raw, list):
     raw = json.loads(raw[0]["text"])
 rows = raw["values"]
 
-# おきにいりの短い説明（タイトルで対応）
-FAV_DESC = {
-    "IoTかぎ針（光るかぎ針）": "編み図データから、次に編む色をLEDで知らせるかぎ針。",
-    "ミニ筒編み機": "3Dプリント製の小さな筒編み機。完成品とデータを販売中。",
-    "手回し式靴下編み機（3Dプリント製）": "19世紀の手回し式靴下編み機を3Dプリンターで再現。",
-    "Hatsukeyシリーズ（自作キーボードキット）": "自作キーボードキットのシリーズ。キット化して販売。",
-    "巨大トラックボール（ボウリング球）": "5kgのボウリング球を玉にしたトラックボール。",
-    "Macintosh SE/30 LEDリュック": "1989年のMacを、LEDで光るリュックに改造。",
-    "交通費変形地図": "最安の交通費で、都道府県の位置を変形させた地図。",
-    "myBiosphere（Fab Academy最終課題）": "小さな生態系をセンサーで保つ卓上装置。",
-    "GeoAnimals（ペーパークラフト型紙サイト）": "ローポリ動物のペーパークラフト型紙を無料配布。",
-    "Hello Worldカルタ": "いろいろな言語の「Hello World」を集めたカルタ。",
-    "猫のワークショップ": "端材と3Dプリントのゴミで作った、猫キーホルダーのガチャガチャ。",
-}
 # 一覧には出さず、おきにいりだけに出す行
 FAV_ONLY = {"Hatsukeyシリーズ（自作キーボードキット）"}
 
@@ -41,6 +28,29 @@ def first_url(s):
         if line.startswith("http"):
             return line.replace("http://archive.fabacademy.org/archives/2017/", "https://archive.fabacademy.org/fabacademy2017/")
     return ""
+
+
+import os
+# サイトに載せない画像（作品と違う写真・他人の写真など）。シートで差し替えたら外す
+BLOCK_IMG = {
+    "1V2xaWWoLWDSsv4QyYJnDHeuI0g8kd0KY",  # 射出成形キーキャップ：関係ない風景写真
+    "1N-lsMmmUJPerncw5OQ1o8x5wZ5LS7ec8",  # OddBall：犬とペンギンの写真
+    "1pSmyqjUIKl7WuESOukSoPI3IOfTtWtsk",  # 未来ネイル：ティラノサウルスのペーパークラフト
+    "1W1dmdUNtzC1jyuIbbiL61AyT6eyVD75L",  # nomoredame：象の写真
+    "1_9RDHWJrFGaU8aaSh6tLLhJ7ta2IExxU",  # カリンピア：ストックフォト（透かし入り）
+}
+
+
+def resolve_img(u):
+    """ドライブの画像は images/<ファイルID>.jpg の写しを使う。写しがなければ載せない。"""
+    m = re.search(r"drive\.google\.com/(?:uc\?(?:export=\w+&)?id=|file/d/|open\?id=)([\w-]+)", u)
+    if m:
+        fid = m.group(1)
+        if fid in BLOCK_IMG:
+            return ""
+        path = "images/" + fid + ".jpg"
+        return path if os.path.exists(path) else ""
+    return u
 
 
 def year_key(y):
@@ -58,6 +68,7 @@ for r in rows:
     tags = [t.strip() for t in re.split(r"[、,]", cell(r, 10)) if t.strip()]
     fav = cell(r, 12)
     img = cell(r, 11)
+    img = resolve_img(img)
     if img.startswith("http://"):
         img = ""  # 古いhttpの画像は表示されないことが多いので使わない
     works.append({
@@ -70,7 +81,7 @@ for r in rows:
         "tags": tags,
         "img": img,
         "fav": int(fav) if fav.isdigit() else None,
-        "favDesc": FAV_DESC.get(title, ""),
+        "favDesc": cell(r, 14),
         "favOnly": title in FAV_ONLY,
     })
 
