@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>作ったもの｜むらさき</title>
+<meta name="description" content="むらさき（interestor）の、仕事と趣味を含めた作ったもののアーカイブです。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1E1B24;--sub:#4A4553;--mute:#6B6575;--accent:#5B2E91;--bg:#FBFAF8;--line:#EAE6EF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans JP',sans-serif}
+a{color:var(--accent)}
+.mono{font-family:'JetBrains Mono','Noto Sans JP',monospace}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+header.top{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding-top:28px;padding-bottom:28px}
+header.top .name{font-weight:700;font-size:20px;color:var(--ink);text-decoration:none}
+header.top nav{display:flex;gap:24px;font:500 13px/1 'JetBrains Mono',monospace}
+header.top nav a{color:var(--sub);text-decoration:none}
+header.top nav a.on{color:var(--accent)}
+.intro{padding-top:48px;padding-bottom:40px}
+.eyebrow{margin:0 0 12px;font:500 13px/1 'JetBrains Mono',monospace;color:var(--accent);letter-spacing:.08em}
+h1{margin:0 0 16px;font-size:44px;line-height:1.25}
+.lead{margin:0;max-width:640px;font-size:16px;line-height:1.9;color:var(--sub)}
+.sechead{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;justify-content:space-between;margin-bottom:20px}
+h2{margin:0;font-size:22px}
+.count{font:400 12px/1 'JetBrains Mono',monospace;color:var(--mute)}
+.feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding-bottom:72px}
+.feat .big{grid-column:span 2;grid-row:span 2}
+.fcard{display:flex;flex-direction:column;gap:10px;color:inherit;text-decoration:none}
+.fimg{width:100%;aspect-ratio:4/3;border-radius:6px;background:#ECE6F3;overflow:hidden;display:flex;align-items:flex-end;padding:14px;color:var(--accent);font-weight:700;font-size:15px;line-height:1.5}
+.fimg img{width:100%;height:100%;object-fit:cover;display:block;margin:-14px;width:calc(100% + 28px);height:calc(100% + 28px)}
+.ft{font-size:15px;font-weight:700;line-height:1.5}
+.big .ft{font-size:22px;line-height:1.4}
+.fd{font-size:13px;line-height:1.7;color:var(--sub)}
+.big .fd{font-size:14px;line-height:1.8}
+.all{background:#fff;border-top:1px solid var(--line)}
+.all .wrap{padding-top:56px;padding-bottom:80px}
+.filters{display:flex;flex-direction:column;gap:14px;margin-bottom:36px}
+.frow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.frow .lab{width:72px;font:500 11px/1 'JetBrains Mono',monospace;color:var(--mute)}
+.chip{font:500 13px/1 'JetBrains Mono','Noto Sans JP',monospace;padding:10px 14px;min-height:40px;border-radius:999px;border:1px solid #D9D4E2;background:#fff;color:#2A2533;cursor:pointer}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.works{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 24px}
+.card{display:flex;flex-direction:column;gap:8px;padding:10px 10px 14px;border-radius:10px;color:inherit;text-decoration:none}
+a.card:hover{filter:brightness(.97)}
+.tk1{background:#ECE6F3}.tk2{background:#E3ECE1}.tk3{background:#F2E9DC}.tk4{background:#E0E9F2}
+.cimg{width:100%;aspect-ratio:1/1;border-radius:6px;overflow:hidden;background:#fff;display:flex;align-items:flex-end;padding:16px;font-size:16px;font-weight:700;line-height:1.5;color:#2A2533}
+.cimg img{display:block;width:calc(100% + 32px);height:calc(100% + 32px);margin:-16px;object-fit:cover}
+.ct{padding:0 4px;font-size:14px;font-weight:700;line-height:1.5}
+.tags{display:flex;flex-wrap:wrap;gap:4px;padding:0 2px}
+.tag{font:400 10px/1 'JetBrains Mono','Noto Sans JP',monospace;padding:5px 8px;border-radius:999px;background:#fff;color:#3E3847}
+.cimg{position:relative}
+.ov{position:absolute;inset:0;background:rgba(30,27,36,.84);color:#fff;padding:14px;display:flex;align-items:flex-end;opacity:0;transition:opacity .2s}
+.ov span{font-size:13px;font-weight:400;line-height:1.7;display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
+@media(hover:hover){.card:hover .ov,.card:focus-visible .ov{opacity:1}}
+.card.show .ov{opacity:1}
+@media(prefers-reduced-motion:reduce){.ov{transition:none}}
+.empty{margin:24px 0 0;font-size:14px;color:var(--mute)}
+footer{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;padding-top:40px;padding-bottom:56px;font:400 13px/1.6 'JetBrains Mono',monospace;color:var(--mute)}
+footer span{display:flex;gap:20px}
+@media(max-width:760px){
+  .wrap{padding:0 18px}
+  h1{font-size:34px}
+  .feat,.works{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}
+  .feat .big{grid-row:span 1}
+  .frow .lab{width:100%}
+}
+</style>
+</head>
+<body>
+<header class="top wrap">
+<a class="name" href="./">むらさき</a>
+<nav><a class="on" href="#works">Works</a><a href="#contact">Contact</a></nav>
+</header>
+
+<section class="intro wrap">
+<p class="eyebrow">WORKS</p>
+<h1>作ったもの</h1>
+<p class="lead">仕事、趣味を含めた作ったもののアーカイブです。</p>
+</section>
+
+<section class="wrap">
+<div class="sechead"><h2>おきにいり</h2><span class="count" id="favCount"></span></div>
+<div class="feat" id="feat"></div>
+</section>
+
+<section class="all" id="works">
+<div class="wrap">
+<div class="sechead"><h2>すべての制作物</h2><span class="count" id="allCount"></span></div>
+<div class="filters">
+<div class="frow" id="fKind"><span class="lab">種別</span></div>
+<div class="frow" id="fMethod"><span class="lab">つくり方</span></div>
+<div class="frow" id="fTheme"><span class="lab">テーマ</span></div>
+<div class="frow" id="fSort"><span class="lab">並び順</span></div>
+</div>
+<div class="works" id="grid"></div>
+<p class="empty" id="empty" hidden>この組み合わせの制作物はありません。</p>
+</div>
+</section>
+
+<footer class="wrap" id="contact">
+<span>© むらさき</span>
+<span><a href="https://x.com/interestor">X</a><a href="https://www.instagram.com/interestor/">Instagram</a><a href="https://note.com/murasaki">note</a><a href="https://github.com/interestor">GitHub</a></span>
+</footer>
+
+<script>
+const WORKS = /*__WORKS__*/[];
+const KINDS = ['すべて','作品','受託','記事・登壇','場・ワークショップ'];
+const METHODS = ['電子工作','3Dプリント','レーザー・切削','木工','素材・リサイクル','Web・ソフト'];
+const THEMES = ['キーボード','編み物','服・身につけるもの','栽培・バイオ','地図・データ','ペーパークラフト','暮らしの道具','子ども','本・印刷物','Fab Academy'];
+const TINT = {'作品':'tk1','受託':'tk2','記事・登壇':'tk3','場・ワークショップ':'tk4'};
+const state = {kind:'すべて', tag:null, sort:'new'};
+const touch = window.matchMedia('(hover: none)').matches;
+
+function el(tag, cls, text){ const e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+function linkOrDiv(w, cls){
+  if(w.u){ const a=el('a',cls); a.href=w.u; a.target='_blank'; a.rel='noopener'; return a; }
+  return el('div',cls);
+}
+function picture(box, w){
+  if(!w.img){ box.textContent = w.t; return; }
+  const img = new Image();
+  img.src = w.img; img.alt = w.t; img.loading = 'lazy'; img.referrerPolicy = 'no-referrer';
+  img.onerror = () => { img.replaceWith(document.createTextNode(w.t)); };
+  box.appendChild(img);
+}
+
+function renderFav(){
+  const favs = WORKS.filter(w=>w.fav).sort((a,b)=>a.fav-b.fav);
+  const root = document.getElementById('feat');
+  favs.forEach((w,i)=>{
+    const c = linkOrDiv(w, 'fcard' + (i===0?' big':''));
+    const box = el('div','fimg'); picture(box, w); c.appendChild(box);
+    c.appendChild(el('span','ft',w.t));
+    if(w.favDesc) c.appendChild(el('span','fd',w.favDesc));
+    root.appendChild(c);
+  });
+  document.getElementById('favCount').textContent = favs.length;
+}
+
+function chips(rowId, labels, isOn, onPick){
+  const row = document.getElementById(rowId);
+  row.querySelectorAll('button').forEach(b=>b.remove());
+  labels.forEach(l=>{
+    const b = el('button','chip'+(isOn(l)?' on':''), l.label||l);
+    b.type='button'; b.onclick=()=>{ onPick(l.value||l); render(); };
+    row.appendChild(b);
+  });
+}
+
+function render(){
+  chips('fKind', KINDS, k=>state.kind===k, k=>state.kind=k);
+  const tagPick = t=>{ state.tag = state.tag===t ? null : t; };
+  chips('fMethod', METHODS, t=>state.tag===t, tagPick);
+  chips('fTheme', THEMES, t=>state.tag===t, tagPick);
+  chips('fSort', [{label:'新しい順',value:'new'},{label:'古い順',value:'old'}], s=>state.sort===(s.value), s=>state.sort=s);
+
+  let list = WORKS.filter(w=>!w.favOnly && (state.kind==='すべて'||w.k===state.kind) && (!state.tag||w.tags.includes(state.tag)));
+  list.sort((a,b)=>{
+    if(a.yk==null && b.yk==null) return 0;
+    if(a.yk==null) return 1; if(b.yk==null) return -1;
+    return state.sort==='new' ? b.yk-a.yk : a.yk-b.yk;
+  });
+  const grid = document.getElementById('grid'); grid.innerHTML='';
+  list.forEach(w=>{
+    const c = linkOrDiv(w, 'card '+(TINT[w.k]||'tk1'));
+    const box = el('div','cimg'); picture(box, w); c.appendChild(box);
+    if(w.d){ const ov = el('div','ov'); ov.appendChild(el('span',null,w.d)); box.appendChild(ov);
+      c.addEventListener('click', e=>{ if(!touch || c.classList.contains('show')) return; e.preventDefault();
+        document.querySelectorAll('.card.show').forEach(x=>x.classList.remove('show')); c.classList.add('show'); }); }
+    c.appendChild(el('span','ct',w.t));
+    const tg = el('div','tags');
+    [w.k].concat(w.tags, w.y?[w.y]:[]).forEach(x=>tg.appendChild(el('span','tag',x)));
+    c.appendChild(tg);
+    grid.appendChild(c);
+  });
+  const total = WORKS.filter(w=>!w.favOnly).length;
+  document.getElementById('allCount').textContent = list.length + ' / ' + total + '件';
+  document.getElementById('empty').hidden = list.length>0;
+}
+renderFav(); render();
+</script>
+</body>
+</html>
