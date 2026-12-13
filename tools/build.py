@@ -47,14 +47,17 @@ FALLBACK_IMG = {
 
 
 def resolve_img(u):
-    """ドライブの画像は images/<ファイルID>.jpg の写しを使う。写しがなければ載せない。"""
+    """ドライブの画像は images/<ファイルID>.jpg（動く画像は .gif）の写しを使う。写しがなければ載せない。"""
     m = re.search(r"drive\.google\.com/(?:uc\?(?:export=\w+&)?id=|file/d/|open\?id=)([\w-]+)", u)
     if m:
         fid = m.group(1)
         if fid in BLOCK_IMG:
             return ""
-        path = "images/" + fid + ".jpg"
-        return path if os.path.exists(path) else FALLBACK_IMG.get(fid, "")
+        for ext in (".jpg", ".gif"):
+            path = "images/" + fid + ext
+            if os.path.exists(path):
+                return path
+        return FALLBACK_IMG.get(fid, "")
     return u
 
 
