@@ -14,8 +14,7 @@ if isinstance(raw, list):
     raw = json.loads(raw[0]["text"])
 rows = raw["values"]
 
-# 一覧には出さず、おきにいりだけに出す行
-FAV_ONLY = {"Hatsukeyシリーズ（自作キーボードキット）"}
+# 情報源が「まとめ」で始まる行は、おきにいりだけに出す（一覧には個別の行を出す）
 
 
 def cell(r, i):
@@ -41,6 +40,12 @@ BLOCK_IMG = {
 }
 
 
+# ドライブの写しが作れなかった画像の代わり（10MBを超えてダウンロードできないもの）
+FALLBACK_IMG = {
+    "1kiFK0iiK7IK2XbMFc7OLb6W32xhC5BVb": "https://cdn-ak.f.st-hatena.com/images/fotolife/i/interestor/20211120/20211120111243.jpg",  # Hatsukeyシリーズ
+}
+
+
 def resolve_img(u):
     """ドライブの画像は images/<ファイルID>.jpg の写しを使う。写しがなければ載せない。"""
     m = re.search(r"drive\.google\.com/(?:uc\?(?:export=\w+&)?id=|file/d/|open\?id=)([\w-]+)", u)
@@ -49,7 +54,7 @@ def resolve_img(u):
         if fid in BLOCK_IMG:
             return ""
         path = "images/" + fid + ".jpg"
-        return path if os.path.exists(path) else ""
+        return path if os.path.exists(path) else FALLBACK_IMG.get(fid, "")
     return u
 
 
@@ -82,7 +87,7 @@ for r in rows:
         "img": img,
         "fav": int(fav) if fav.isdigit() else None,
         "favDesc": cell(r, 14),
-        "favOnly": title in FAV_ONLY,
+        "favOnly": cell(r, 8).startswith("まとめ"),
     })
 
 tpl = open("template.html", encoding="utf-8").read()
