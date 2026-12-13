@@ -77,6 +77,7 @@ for r in rows:
     if img.startswith("http://"):
         img = ""  # 古いhttpの画像は表示されないことが多いので使わない
     works.append({
+        "o": len(works),
         "t": title,
         "d": cell(r, 2),
         "u": first_url(cell(r, 3)),
