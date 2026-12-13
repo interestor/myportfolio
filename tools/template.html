@@ -42,6 +42,8 @@ h2{margin:0;font-size:22px}
 .frow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .frow .lab{width:72px;font:500 11px/1 'JetBrains Mono',monospace;color:var(--mute)}
 .chip{font:500 13px/1 'JetBrains Mono','Noto Sans JP',monospace;padding:10px 14px;min-height:40px;border-radius:999px;border:1px solid #D9D4E2;background:#fff;color:#2A2533;cursor:pointer}
+.search{flex:1;min-width:0;max-width:420px;font:400 15px/1.4 'Noto Sans JP',sans-serif;padding:10px 16px;min-height:44px;border-radius:999px;border:1px solid #D9D4E2;background:#fff;color:#2A2533;-webkit-appearance:none;appearance:none}
+.search:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
 .chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .works{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 24px}
 .card{display:flex;flex-direction:column;gap:8px;padding:10px 10px 14px;border-radius:10px;color:inherit;text-decoration:none}
@@ -91,13 +93,14 @@ footer span{display:flex;gap:20px}
 <div class="wrap">
 <div class="sechead"><h2>すべての制作物</h2><span class="count" id="allCount"></span></div>
 <div class="filters">
+<div class="frow"><label class="lab" for="q">検索</label><input class="search" id="q" type="search" placeholder="キーワード（例：編み機、レーザー、2022）" autocomplete="off" enterkeyhint="search"></div>
 <div class="frow" id="fKind"><span class="lab">種別</span></div>
 <div class="frow" id="fMethod"><span class="lab">つくり方</span></div>
 <div class="frow" id="fTheme"><span class="lab">テーマ</span></div>
 <div class="frow" id="fSort"><span class="lab">並び順</span></div>
 </div>
 <div class="works" id="grid"></div>
-<p class="empty" id="empty" hidden>この組み合わせの制作物はありません。</p>
+<p class="empty" id="empty" hidden>条件に合う制作物はありません。</p>
 </div>
 </section>
 
@@ -112,7 +115,10 @@ const KINDS = ['すべて','作品','受託制作','記事・登壇','場・ワ�
 const METHODS = ['電子工作','3Dプリント','レーザー・切削','木工','素材・リサイクル','Web・ソフト'];
 const THEMES = ['キーボード','編み物','服・身につけるもの','栽培・バイオ','地図・データ','ペーパークラフト','暮らしの道具','子ども','本・印刷物','Fab Academy'];
 const TINT = {'作品':'tk1','受託制作':'tk2','記事・登壇':'tk3','場・ワークショップ':'tk4'};
-const state = {kind:'すべて', tag:null, sort:'sheet'};
+const state = {kind:'すべて', tag:null, sort:'sheet', q:''};
+// 検索用：全角半角・大文字小文字・カタカナひらがなの違いを無視する
+function norm(x){ return (x||'').normalize('NFKC').toLowerCase().replace(/[\u30a1-\u30f6]/g, c=>String.fromCharCode(c.charCodeAt(0)-0x60)); }
+WORKS.forEach(w=>{ w._s = norm([w.t, w.d, w.k, w.y].concat(w.tags).join(' ')); });
 const touch = window.matchMedia('(hover: none)').matches;
 
 function el(tag, cls, text){ const e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
@@ -159,6 +165,8 @@ function render(){
   chips('fSort', [{label:'おすすめ順',value:'sheet'},{label:'新しい順',value:'new'},{label:'古い順',value:'old'}], s=>state.sort===(s.value), s=>state.sort=s);
 
   let list = WORKS.filter(w=>!w.favOnly && (state.kind==='すべて'||w.k===state.kind) && (!state.tag||w.tags.includes(state.tag)));
+  const words = norm(state.q).split(/\s+/).filter(Boolean);
+  if(words.length) list = list.filter(w=>words.every(q=>w._s.includes(q)));
   list.sort((a,b)=>{
     if(state.sort==='sheet') return a.o-b.o;
     if(a.yk==null && b.yk==null) return a.o-b.o;
@@ -182,6 +190,7 @@ function render(){
   document.getElementById('allCount').textContent = list.length + ' / ' + total + '件';
   document.getElementById('empty').hidden = list.length>0;
 }
+document.getElementById('q').addEventListener('input', e=>{ state.q = e.target.value; render(); });
 renderFav(); render();
 </script>
 </body>
