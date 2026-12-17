@@ -61,6 +61,14 @@ a.card:hover{filter:brightness(.97)}
 .card.show .ov{opacity:1}
 @media(prefers-reduced-motion:reduce){.ov{transition:none}}
 .empty{margin:24px 0 0;font-size:14px;color:var(--mute)}
+.contact{border-top:1px solid var(--line)}
+.contact .wrap{padding-top:56px;padding-bottom:56px}
+.contact p{margin:12px 0 24px;max-width:640px;font-size:15px;line-height:1.9;color:var(--sub)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;background:var(--accent);color:#fff;font-weight:700;font-size:15px;text-decoration:none}
+.btn:hover{filter:brightness(1.1)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.sns{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:28px;font:500 14px/1.6 'JetBrains Mono',monospace}
+.sns .lab{color:var(--mute)}
 footer{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;padding-top:40px;padding-bottom:56px;font:400 13px/1.6 'JetBrains Mono',monospace;color:var(--mute)}
 footer span{display:flex;gap:20px}
 @media(max-width:760px){
@@ -104,9 +112,17 @@ footer span{display:flex;gap:20px}
 </div>
 </section>
 
-<footer class="wrap" id="contact">
+<section class="contact" id="contact">
+<div class="wrap">
+<h2>お問い合わせ</h2>
+<p>制作のご相談、取材、ワークショップの依頼などは、こちらのフォームからどうぞ。</p>
+<a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfb9ka9zIwOKc7x-sT5wA5W9tUtijUHuwJNJ5_xhOFYGq9FiA/viewform" target="_blank" rel="noopener">問い合わせフォームを開く<span aria-hidden="true">↗</span></a>
+<div class="sns"><span class="lab">SNSでも</span><a href="https://x.com/interestor">X</a><a href="https://www.instagram.com/interestor/">Instagram</a><a href="https://note.com/murasaki">note</a><a href="https://github.com/interestor">GitHub</a></div>
+</div>
+</section>
+
+<footer class="wrap">
 <span>© むらさき</span>
-<span><a href="https://x.com/interestor">X</a><a href="https://www.instagram.com/interestor/">Instagram</a><a href="https://note.com/murasaki">note</a><a href="https://github.com/interestor">GitHub</a></span>
 </footer>
 
 <script>
